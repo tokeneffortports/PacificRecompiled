@@ -1,0 +1,2 @@
+// The launcher icon (tools/release/make_icon.py draws src/pacificrim.ico).
+1 ICON "../../src/pacificrim.ico"

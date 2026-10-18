@@ -1,0 +1,28 @@
+# Your copy of the game and everything made from it - never committed.
+/work/
+/generated/default/
+/generated/shader_cache.cpp
+/game/
+
+# Build outputs
+/out/
+/release/
+/build/
+/tools/launcher/build/
+/thirdparty/XenosRecomp/
+
+# Run-time files the game writes beside itself
+*.log
+pr_settings.cfg
+rs_native/
+rs_captures/
+rs_shaders/
+rs_textures/
+rs_native_print.log
+rs_pipeline_cache.bin
+
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+.idea/

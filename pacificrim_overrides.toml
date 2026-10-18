@@ -1,0 +1,68 @@
+# Manual codegen overrides for pacificrim
+# (same codegen options as Real Steel, whose binary uses the same compiler setup)
+skip_msr = true
+ctr_as_local = true
+xer_as_local = true
+cr_as_local = true
+reserved_as_local = false
+non_argument_as_local = false
+non_volatile_as_local = false
+
+# Orphaned code region: `b 0x82133F20` from 0x82133F38 targets a region not
+# claimed by any function during analysis.
+[functions."0x82133F20"]
+name = "sub_82133F20"
+
+# sub_82288390 branches into the tail of sub_82288458 (shared epilogue,
+# 0x822884BC); give it that tail too so the label exists in both.
+[functions."0x82288390"]
+end = 0x822884D8
+
+# sub_822869D0 branches into sub_82286A98's body (0x82286C5C, 0x82286DB0):
+# same shared-code pattern.
+[functions."0x822869D0"]
+end = 0x82286DC0
+
+[functions."0x82432C78"]
+name = "sub_82432C78"
+
+# sub_82520A20: a byte-offset jump table with no bounds check (table at
+# 0x820939F0, targets from 0x82520ABC); the analyser found one entry.
+[[switch_tables]]
+address = 0x82520AB8
+register = 11
+labels = [0x82520ABC, 0x82520B6C, 0x82520ACC, 0x82520ADC, 0x82520AEC, 0x82520AFC, 0x82520B0C, 0x82520B1C, 0x82520B6C, 0x82520B48, 0x82520B48, 0x82520B48, 0x82520B48, 0x82520B48, 0x82520B48, 0x82520B48, 0x82520B6C, 0x82520B2C, 0x82520ABC, 0x82520ABC, 0x82520ABC, 0x82520ABC, 0x82520ABC, 0x82520ABC]
+
+[functions."0x82434060"]
+name = "sub_82434060"
+
+[functions."0x82318710"]
+name = "sub_82318710"
+
+[functions."0x82133EE8"]
+name = "sub_82133EE8"
+
+[functions."0x8242D780"]
+name = "sub_8242D780"
+
+[functions."0x82484A78"]
+name = "sub_82484A78"
+
+[functions."0x824347B8"]
+name = "sub_824347B8"
+
+[functions."0x8221C9A8"]
+name = "sub_8221C9A8"
+
+[functions."0x825791C8"]
+name = "sub_825791C8"
+
+[functions."0x82579180"]
+name = "sub_82579180"
+
+# --- Guest frame pacing at the VdSwap call site ---
+# Fires on the guest thread just before the single VdSwap call (bl at
+# 0x823D74D0). Body in src/pr_hooks.cpp (pr_guest_fps_cap, default 60).
+[[midasm_hook]]
+address = 0x823D74D0
+name = "PacificRimSwapHook"

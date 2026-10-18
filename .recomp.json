@@ -1,0 +1,26 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Pacific Rim: The Video Game",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "original": {
+    "serial": "584112C1",
+    "revision": "Retail (no title update)",
+    "sha1": "7F70D6FD84C79537E5FFDB03417ACF209D504421"
+  },
+  "project": "Pacific Recompiled",
+  "status": "playable",
+  "targets": ["Windows", "Linux", "Steam Deck", "Android"],
+  "toolchain": ["Rexglue", "Xenosrecomp"],
+  "approach": "Static recompilation with ReXGlue; the Xbox GPU is not emulated, a native Vulkan renderer draws the game's command stream with its own shaders translated ahead of time",
+  "maintainers": [
+    { "name": "tokeneffortports", "link": "https://github.com/tokeneffortports" }
+  ],
+  "tags": ["XBLA", "Vulkan", "Android"],
+  "help": [
+    "Graphical glitches: screenshots of anything that looks wrong",
+    "Steam Deck testing",
+    "Android devices other than the Retroid Pocket Nova"
+  ],
+  "notes": "Sister project of ReCompiled Steel (same engine). Any resolution and screen shape, 30/60/120 fps modes, settings overlay, achievements, add-ons and console saves, keyboard and touch controls; 60 fps on a Retroid Pocket Nova."
+}
